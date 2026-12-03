@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bazza's Lottery Suite 🎰</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070f;--bg2:#0d0f1e;--card:#161929;--border:#252a45;--accent:#f5c518;--text:#e8eaf6;--muted:#7880a0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 5% 10%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 15% 30%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 28% 60%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 42% 15%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 55% 75%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 68% 40%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 78% 85%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 88% 20%,rgba(255,255,255,.2) 0%,transparent 100%),
+    radial-gradient(1px 1px at 95% 55%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(2px 2px at 20% 50%,rgba(245,197,24,.15) 0%,transparent 100%),
+    radial-gradient(2px 2px at 60% 25%,rgba(255,51,51,.1) 0%,transparent 100%),
+    radial-gradient(2px 2px at 80% 70%,rgba(0,212,255,.1) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+
+.container{position:relative;z-index:1;width:100%;max-width:900px;text-align:center;}
+
+.studio-badge{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:block;}
+
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,7vw,80px);letter-spacing:5px;color:var(--accent);text-shadow:0 0 40px rgba(245,197,24,.4);line-height:1;margin-bottom:8px;}
+.subtitle{font-size:14px;color:var(--muted);letter-spacing:2px;margin-bottom:10px;}
+.tagline{font-size:12px;color:rgba(255,255,255,.2);font-style:italic;margin-bottom:40px;}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;width:100%;margin-bottom:40px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 24px;text-decoration:none;color:var(--text);transition:all .25s;display:block;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s;border-radius:16px;}
+.card:hover{transform:translateY(-4px);}
+.card-lotto::before{background:radial-gradient(ellipse at top,rgba(245,197,24,.08),transparent 70%);}
+.card-lotto{border-color:rgba(245,197,24,.2);}
+.card-lotto:hover{border-color:rgba(245,197,24,.5);box-shadow:0 8px 32px rgba(245,197,24,.15);}
+.card-lotto::before{opacity:1;}
+.card-tb::before{background:radial-gradient(ellipse at top,rgba(255,51,51,.08),transparent 70%);opacity:1;}
+.card-tb{border-color:rgba(255,51,51,.2);}
+.card-tb:hover{border-color:rgba(255,51,51,.5);box-shadow:0 8px 32px rgba(255,51,51,.15);}
+.card-em::before{background:radial-gradient(ellipse at top,rgba(245,197,24,.1),transparent 70%);opacity:1;}
+.card-em{border-color:rgba(245,197,24,.3);}
+.card-em:hover{border-color:rgba(245,197,24,.6);box-shadow:0 8px 32px rgba(245,197,24,.2);}
+
+.card-icon{font-size:48px;display:block;margin-bottom:14px;filter:drop-shadow(0 0 12px currentColor);}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;margin-bottom:6px;}
+.card-lotto .card-title{color:var(--accent);}
+.card-tb .card-title{color:#ff4444;}
+.card-em .card-title{color:var(--accent);}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.card-stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.stat-chip{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;padding:3px 8px;border-radius:20px;letter-spacing:.5px;}
+.card-lotto .stat-chip{background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:var(--accent);}
+.card-tb .stat-chip{background:rgba(255,51,51,.1);border:1px solid rgba(255,51,51,.3);color:#ff6666;}
+.card-em .stat-chip{background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:var(--accent);}
+.card-launch{display:inline-block;margin-top:16px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;padding:10px 24px;border-radius:8px;transition:all .2s;}
+.card-lotto .card-launch,.card-em .card-launch{background:var(--accent);color:#000;}
+.card-tb .card-launch{background:#ff4444;color:#fff;}
+
+/* Footer */
+.footer-text{font-size:11px;color:rgba(255,255,255,.15);letter-spacing:1px;}
+.footer-text strong{color:rgba(255,255,255,.3);}
+
+/* Balls decoration */
+.balls-deco{display:flex;gap:8px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;}
+.dball{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-family:'Barlow Condensed',sans-serif;font-weight:900;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 -3px 6px rgba(0,0,0,.3),inset 0 2px 4px rgba(255,255,255,.25);animation:float 3s ease-in-out infinite;}
+.dball:nth-child(2){animation-delay:.3s;}
+.dball:nth-child(3){animation-delay:.6s;}
+.dball:nth-child(4){animation-delay:.9s;}
+.dball:nth-child(5){animation-delay:1.2s;}
+.dball:nth-child(6){animation-delay:1.5s;}
+.dball:nth-child(7){animation-delay:1.8s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.dball-w{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#fff,#d8d8d8);color:#333!important;}
+.dball-b{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#5aaff5,#1a6fd4);}
+.dball-p{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#f06090,#d42060);}
+.dball-g{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#50d070,#1a9e3a);}
+.dball-y{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#ffd940,#d4a000);color:#333!important;}
+.dball-pu{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#b070f0,#7c3aed);}
+.dball-r{width:38px;height:38px;font-size:14px;background:radial-gradient(circle at 35% 30%,#ff7777,#ff3333);}
+</style>
+</head>
+<body>
+<div class="container">
+  <span class="studio-badge">🎬 BazzaSwiftGrangerDenton Productions Inc</span>
+  <h1>Lottery Suite</h1>
+  <p class="subtitle">Three Oracles. Zero Guarantees. Maximum Pseudoscience.</p>
+
+  <div class="balls-deco">
+    <div class="dball dball-w">4</div>
+    <div class="dball dball-b">12</div>
+    <div class="dball dball-p">23</div>
+    <div class="dball dball-g">36</div>
+    <div class="dball dball-y">42</div>
+    <div class="dball dball-pu">54</div>
+    <div class="dball dball-r">7</div>
+  </div>
+
+  <div class="cards">
+
+    <a href="lotto-oracle-v4.html" class="card card-lotto">
+      <span class="card-icon" style="color:rgba(245,197,24,.6)">🔮</span>
+      <div class="card-title">Lotto Oracle</div>
+      <p class="card-desc">The original. 6 balls from 1–59 plus a bonus ball, now with every draw back to 1994 (the old 6-from-49 game included). Oracle Score, Year View, Coverage Planner, Check My Numbers, the Corner celebrity panel and a Reality Check that tests whether any of it actually works.</p>
+      <div class="card-stats">
+        <span class="stat-chip">3,170+ Draws</span>
+        <span class="stat-chip">1994–2026</span>
+        <span class="stat-chip">Wed &amp; Sat</span>
+      </div>
+      <div class="card-launch">Open Oracle →</div>
+    </a>
+
+    <a href="thunderball-oracle.html" class="card card-tb">
+      <span class="card-icon" style="color:rgba(255,51,51,.6)">⚡</span>
+      <div class="card-title">Thunderball Oracle</div>
+      <p class="card-desc">5 balls from 1–39 plus a Thunderball from 1–14. Four draws a week since 1999. The oldest data in the suite — 3,987 draws of electrifying pseudoscience.</p>
+      <div class="card-stats">
+        <span class="stat-chip">3,987 Draws</span>
+        <span class="stat-chip">1999–2026</span>
+        <span class="stat-chip">Tue/Wed/Fri/Sat</span>
+      </div>
+      <div class="card-launch">Open Oracle →</div>
+    </a>
+
+    <a href="euromillions-oracle.html" class="card card-em">
+      <span class="card-icon" style="color:rgba(245,197,24,.7)">🌟</span>
+      <div class="card-title">EuroMillions Oracle</div>
+      <p class="card-desc">5 balls from 1–50 plus 2 Lucky Stars from 1–12. Tuesday and Friday draws since 2004. Jackpot odds: 1 in 139,838,160. The Oracle is aware. The Oracle persists.</p>
+      <div class="card-stats">
+        <span class="stat-chip">1,987 Draws</span>
+        <span class="stat-chip">2004–2026</span>
+        <span class="stat-chip">Tue &amp; Fri</span>
+      </div>
+      <div class="card-launch">Open Oracle →</div>
+    </a>
+
+  </div>
+
+  <p class="footer-text"><strong>Bazza's Lottery Suite</strong> — All data from lottery.co.uk • Built by Father Claude • Remember: every combination has the same odds. The Oracle knows this and doesn't care.</p>
+</div>
+</body>
+</html>
